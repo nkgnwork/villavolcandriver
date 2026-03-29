@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
+<title>Villa Volcán Tours — Guía del Conductor</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{--cream:#FDF8F0;--cream2:#F5EFE3;--brown:#5C3A1E;--brown2:#8B5A2B;--gold:#C8860A;--gold2:#F0A800;--gold-pale:#FBF0D0;--border:#E8D5B0;--text:#2C1810;--muted:#A07850;--white:#FFFFFF;--ok:#2A7A4B;--ok-bg:#E8F5EE;--ok-border:#90C8A8;--bad:#902010;--bad-bg:#FDF0EE}
+html,body{background:#EDE8DF;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;min-height:100vh;display:flex;justify-content:center}
+#app{background:var(--cream);color:var(--text);width:100%;max-width:480px;min-height:100vh;display:flex;flex-direction:column}
+#hdr{background:var(--brown);padding:14px 16px 12px;flex-shrink:0}
+.hdr-row{display:flex;align-items:center;justify-content:space-between}
+.brand-name{font-size:14px;font-weight:500;color:#FDF0C8;letter-spacing:.05em}
+.brand-sub{font-size:10px;color:#C4956A;margin-top:2px}
+.conn-pill{display:flex;align-items:center;gap:5px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:20px;padding:5px 10px;cursor:pointer}
+.dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.dot-on{background:#4CAF80}.dot-off{background:#D06050}
+.conn-txt{font-size:10px;color:#C4956A}
+#mode-bar{background:var(--cream2);border-bottom:1px solid var(--border);padding:8px 12px;display:flex;align-items:center;gap:8px;flex-shrink:0}
+.mode-label{font-size:10px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;flex-shrink:0}
+.toggle-grp{display:flex;background:var(--white);border:1px solid var(--border);border-radius:20px;overflow:hidden;flex:1}
+.tgl{flex:1;padding:5px 0;font-size:11px;border:none;background:transparent;color:var(--muted);cursor:pointer}
+.tgl.on{background:var(--brown);color:#FDF0C8}
+.transl-pill{display:flex;align-items:center;gap:5px;background:var(--white);border:1px solid var(--border);border-radius:20px;padding:4px 10px;flex-shrink:0}
+.transl-txt{font-size:10px;color:var(--muted)}
+#lang-bar{background:var(--white);border-bottom:1px solid var(--border);padding:8px 12px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex-shrink:0}
+#lang-bar::-webkit-scrollbar{display:none}
+.lb{flex-shrink:0;padding:5px 13px;border-radius:20px;border:1px solid var(--border);background:transparent;color:var(--muted);font-size:12px;cursor:pointer}
+.lb.on{background:var(--gold);color:var(--white);border-color:var(--gold);font-weight:500}
+#hero{background:var(--cream2);border-bottom:1px solid var(--border);position:relative;height:160px;overflow:hidden;flex-shrink:0}
+#hero svg{width:100%;height:100%}
+#hero-label{position:absolute;bottom:10px;left:14px;right:14px}
+#hero-title{font-size:17px;font-weight:500;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.55)}
+#hero-alt{font-size:11px;color:rgba(255,255,255,.82);margin-top:2px}
+#notif{position:absolute;top:8px;right:10px;background:var(--gold);color:var(--white);padding:4px 10px;border-radius:10px;font-size:11px;font-weight:500;display:none}
+#gps-bar{background:var(--brown);padding:7px 14px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
+.gps-info{font-size:11px;color:#C4956A}
+.gps-dist{font-size:12px;font-weight:500;color:var(--gold2)}
+.gps-coords{font-size:9px;color:rgba(255,255,255,.3);font-family:monospace;margin-top:1px}
+#routes-sec{padding:10px 12px 0;flex-shrink:0}
+.sec-lbl{font-size:10px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px}
+#route-tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+#route-tabs::-webkit-scrollbar{display:none}
+.rtab{flex-shrink:0;padding:6px 14px;border-radius:20px;border:1px solid var(--border);background:var(--white);font-size:12px;color:var(--brown2);cursor:pointer;white-space:nowrap}
+.rtab.on{background:var(--brown);color:#FDF0C8;border-color:var(--brown)}
+#cp-sec{padding:10px 12px 0;flex-shrink:0}
+#cp-scroll{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}
+#cp-scroll::-webkit-scrollbar{display:none}
+.cp-card{flex-shrink:0;width:120px;background:var(--white);border:1px solid var(--border);border-radius:12px;padding:10px 10px 8px;cursor:pointer}
+.cp-card.on{border-color:var(--gold);background:var(--gold-pale)}
+.cp-card.done{border-color:var(--ok-border);background:var(--ok-bg)}
+.cp-num-b{width:20px;height:20px;border-radius:50%;background:var(--cream2);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:500;color:var(--muted);margin-bottom:6px}
+.cp-card.on .cp-num-b{background:var(--gold);color:var(--white)}
+.cp-card.done .cp-num-b{background:var(--ok);color:var(--white)}
+.cp-cname{font-size:11px;font-weight:500;color:var(--text);line-height:1.3}
+.cp-calt{font-size:9px;color:var(--muted);margin-top:3px}
+.cp-tags{display:flex;flex-wrap:wrap;gap:3px;margin-top:5px}
+.ctag{font-size:8px;padding:1px 5px;border-radius:6px;border:1px solid}
+.t-fauna{border-color:#4CAF80;color:#1A5A30;background:#F0FAF0}
+.t-flora{border-color:#6AAF30;color:#2A5A10;background:#F4FAE8}
+.t-geo{border-color:#5090D0;color:#10408A;background:#EAF2FA}
+.t-safety{border-color:#D06040;color:#701A10;background:#FAEEEA}
+.t-culture{border-color:#9060C0;color:#401080;background:#F4EAFA}
+#narr-sec{flex:1;padding:12px 14px;display:flex;flex-direction:column;min-height:0}
+.narr-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:7px}
+.narr-title{font-size:16px;font-weight:500;color:var(--brown)}
+.lang-badge{font-size:10px;padding:3px 9px;border-radius:10px;background:var(--cream2);border:1px solid var(--border);color:var(--muted)}
+.narr-tags{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:9px}
+.ntag{font-size:10px;padding:2px 9px;border-radius:8px;border:1px solid}
+.nt-fauna{border-color:#4CAF80;color:#1A5A30;background:#F0FAF0}
+.nt-flora{border-color:#6AAF30;color:#2A5A10;background:#F4FAE8}
+.nt-geo{border-color:#5090D0;color:#10408A;background:#EAF2FA}
+.nt-safety{border-color:#D06040;color:#701A10;background:#FAEEEA}
+.nt-culture{border-color:#9060C0;color:#401080;background:#F4EAFA}
+#narr-text{font-size:14px;line-height:1.75;color:var(--text);background:var(--white);border:1px solid var(--border);border-radius:12px;padding:14px;min-height:90px;max-height:200px;overflow-y:auto}
+#play-btn{margin-top:10px;width:100%;padding:13px;background:var(--brown);color:#FDF0C8;border:none;border-radius:12px;font-size:14px;font-weight:500;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
+#play-btn.playing{background:var(--gold)}
+#bottom-tabs{display:flex;background:var(--white);border-top:1px solid var(--border);border-bottom:1px solid var(--border);flex-shrink:0}
+.btab{flex:1;padding:9px 4px;font-size:11px;border:none;background:transparent;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent}
+.btab.on{color:var(--brown);border-bottom-color:var(--gold);font-weight:500}
+#mic-panel{padding:12px 14px;background:var(--cream2);border-bottom:1px solid var(--border);flex-shrink:0}
+.mic-lbl{font-size:10px;color:var(--muted);letter-spacing:.07em;text-transform:uppercase;margin-bottom:8px}
+.mic-row{display:flex;align-items:center;gap:12px}
+#mic-btn{width:52px;height:52px;border-radius:50%;border:2px solid var(--border);background:var(--white);cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+#mic-btn.active{border-color:var(--bad);background:var(--bad-bg);animation:mp 1.2s infinite}
+@keyframes mp{0%,100%{box-shadow:0 0 0 0 rgba(144,32,16,.3)}50%{box-shadow:0 0 0 10px rgba(144,32,16,0)}}
+#mic-btn svg{width:22px;height:22px;color:var(--brown2)}
+#mic-btn.active svg{color:var(--bad)}
+#mic-tr{flex:1;font-size:12px;color:var(--muted);font-style:italic;line-height:1.4}
+#mic-tr.has{color:var(--text);font-style:normal}
+#tts-panel{padding:12px 14px;display:none;flex-shrink:0}
+#tts-panel.on{display:block}
+#tts-lang-row{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:9px}
+.tlb{padding:5px 11px;border-radius:20px;border:1px solid var(--border);background:transparent;font-size:11px;color:var(--muted);cursor:pointer}
+.tlb.on{background:var(--gold);color:var(--white);border-color:var(--gold)}
+#tts-area{width:100%;min-height:72px;border:1px solid var(--border);border-radius:10px;padding:10px 12px;font-size:13px;color:var(--text);background:var(--white);resize:none;font-family:inherit;line-height:1.6}
+.speed-row{display:flex;align-items:center;gap:10px;margin-top:8px}
+.speed-lbl{font-size:11px;color:var(--muted);flex-shrink:0}
+.speed-val{font-size:11px;font-weight:500;color:var(--brown);min-width:32px}
+.tts-btns{display:flex;gap:8px;margin-top:8px}
+#tts-play{flex:1;padding:12px;background:var(--brown);color:#FDF0C8;border:none;border-radius:11px;font-size:13px;font-weight:500;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px}
+#tts-play.playing{background:var(--gold)}
+#tts-stop{padding:12px 14px;background:var(--cream2);border:1px solid var(--border);border-radius:11px;font-size:13px;color:var(--muted);cursor:pointer}
+#status{background:var(--white);border-top:1px solid var(--border);padding:8px 14px;font-size:11px;color:var(--muted);min-height:32px;flex-shrink:0}
+</style>
+</head>
+<body>
+<div id="app">
+<div id="hdr">
+  <div class="hdr-row">
+    <div><div class="brand-name">VILLA VOLCÁN TOURS</div><div class="brand-sub">Guía del Conductor · Driver Guide</div></div>
+    <div class="conn-pill" onclick="toggleConn()"><span class="dot dot-on" id="cdot"></span><span class="conn-txt" id="ctxt">Online</span></div>
+  </div>
+</div>
+<div id="mode-bar">
+  <span class="mode-label">Modo</span>
+  <div class="toggle-grp"><button class="tgl on" id="btn-auto" onclick="setMode('auto')">GPS Auto</button><button class="tgl" id="btn-manual" onclick="setMode('manual')">Manual</button></div>
+  <div class="transl-pill"><span class="dot dot-on" id="tdot"></span><span class="transl-txt" id="ttxt">Traducción ON</span></div>
+</div>
+<div id="lang-bar"></div>
+<div id="hero">
+  <svg viewBox="0 0 480 160" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+    <rect width="480" height="160" fill="#B8C8D8"/><rect width="480" height="90" fill="#90A8C0"/>
+    <polygon points="0,160 100,70 200,160" fill="#6A8870"/><polygon points="150,160 280,40 400,160" fill="#5A7860"/><polygon points="300,160 420,80 480,160" fill="#708878"/>
+    <polygon points="280,40 265,68 295,68" fill="#EEF0EE" opacity=".85"/>
+    <ellipse cx="240" cy="148" rx="100" ry="14" fill="#5080A0" opacity=".7"/><ellipse cx="240" cy="146" rx="85" ry="9" fill="#6090B8" opacity=".5"/>
+    <g fill="#C07080" opacity=".85"><rect x="195" y="138" width="2.5" height="14"/><ellipse cx="196" cy="137" rx="4" ry="3"/><rect x="212" y="136" width="2.5" height="16"/><ellipse cx="213" cy="135" rx="4" ry="3"/><rect x="228" y="139" width="2.5" height="13"/><ellipse cx="229" cy="138" rx="4" ry="3"/></g>
+    <rect x="420" y="120" width="6" height="40" fill="#5A7040" rx="3"/><rect x="408" y="128" width="12" height="5" fill="#5A7040" rx="2"/><rect x="426" y="124" width="12" height="5" fill="#5A7040" rx="2"/>
+    <rect y="110" width="480" height="50" fill="url(#og)"/>
+    <defs><linearGradient id="og" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#000" stop-opacity="0"/><stop offset="100%" stop-color="#000" stop-opacity=".55"/></linearGradient></defs>
+  </svg>
+  <div id="hero-label"><div id="hero-title">Selecciona un destino</div><div id="hero-alt"></div></div>
+  <div id="notif"></div>
+</div>
+<div id="gps-bar">
+  <div><div class="gps-info" id="gps-next">Próximo checkpoint: —</div><div class="gps-coords" id="gps-coords">GPS: esperando...</div></div>
+  <div class="gps-dist" id="gps-dist">— km</div>
+</div>
+<div id="routes-sec"><div class="sec-lbl">Rutas</div><div id="route-tabs"></div></div>
+<div id="cp-sec"><div class="sec-lbl" style="margin-top:10px">Checkpoints</div><div id="cp-scroll"></div></div>
+<div id="narr-sec">
+  <div class="narr-hdr"><div class="narr-title" id="narr-title">Villa Volcán Tours</div><div class="lang-badge" id="lang-badge">Español</div></div>
+  <div class="narr-tags" id="narr-tags"></div>
+  <div id="narr-text">Bienvenido a Villa Volcán Tours. Selecciona una ruta y un checkpoint para comenzar la guía.</div>
+  <button id="play-btn" onclick="playNarr()">▶ Reproducir narración</button>
+</div>
+<div id="bottom-tabs">
+  <button class="btab on" onclick="showPanel('mic')">Conductor</button>
+  <button class="btab" onclick="showPanel('tts')">Texto → Audio</button>
+</div>
+<div id="mic-panel">
+  <div class="mic-lbl">Habla en español — 3 segundos automático</div>
+  <div class="mic-row">
+    <button id="mic-btn" onclick="startMic()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="11" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="8" y1="22" x2="16" y2="22"/></svg>
+    </button>
+    <div id="mic-tr">Presiona el micrófono para hablar en español...</div>
+  </div>
+</div>
+<div id="tts-panel">
+  <div class="sec-lbl">Idioma de salida</div><div id="tts-lang-row"></div>
+  <div class="sec-lbl">Texto a reproducir</div>
+  <textarea id="tts-area" rows="3">En este punto observamos vicuñas pastando en el bofedal. Por favor mantengan silencio.</textarea>
+  <div class="speed-row">
+    <span class="speed-lbl">Velocidad</span>
+    <input type="range" min="50" max="120" value="82" step="1" id="speed-sl" oninput="document.getElementById('speed-val').textContent=this.value+'%'" style="flex:1">
+    <span class="speed-val" id="speed-val">82%</span>
+  </div>
+  <div class="tts-btns">
+    <button id="tts-play" onclick="playTTS()">▶ Reproducir</button>
+    <button id="tts-stop" onclick="stopAll()">⏹</button>
+  </div>
+</div>
+<div id="status">Iniciando motor de voz...</div>
+</div>
+
+<script>
+const LANGS=['es','en','fr','de','pt','it','ja'];
+const LNAMES={es:'Español',en:'English',fr:'Français',de:'Deutsch',pt:'Português',it:'Italiano',ja:'日本語'};
+const FLAGS={es:'🇨🇱',en:'🇬🇧',fr:'🇫🇷',de:'🇩🇪',pt:'🇧🇷',it:'🇮🇹',ja:'🇯🇵'};
+const TTS_LANG={es:'es-ES',en:'en-GB',fr:'fr-FR',de:'de-DE',pt:'pt-BR',it:'it-IT',ja:'ja-JP'};
+const LANG_PFX={es:'es',en:'en',fr:'fr',de:'de',pt:'pt',it:'it',ja:'ja'};
+const PREM=['neural','wavenet','natural','premium','enhanced','siri','journey','aria','jenny','ryan','libby','brian','guy','davis'];
+const GOOD=['google','microsoft','apple'];
+const DEMOS={es:'En este punto observamos vicuñas pastando en el bofedal. Por favor mantengan silencio.',en:'At this point we observe vicuñas grazing in the wetland. Please keep quiet.',fr:'Nous observons des vigognes dans la zone humide. Veuillez garder le silence.',de:'Wir sehen Vikunjas auf der Feuchtwiese. Bitte ruhig bleiben.',pt:'Vemos vicunhas no bofedal. Por favor mantenham silêncio.',it:'Osserviamo le vigogne nella zona umida. Mantenete il silenzio.',ja:'湿地でビクーニャが草を食べています。静かにしてください。'};
+const DRIVER_DEMOS=[
+  {es:'Aquí podemos ver vicuñas pastando en el bofedal a nuestra derecha',en:'Here we can see vicuñas grazing in the wetland on our right',fr:'Nous voyons des vigognes paître dans la zone humide sur notre droite',de:'Hier sehen wir Vikunjas auf der Feuchtwiese rechts',pt:'Aqui vemos vicunhas pastando no bofedal à nossa direita',it:'Qui vediamo le vigogne pascolare alla nostra destra',ja:'右手の湿地でビクーニャが草を食べています'},
+  {es:'Por favor mantengan silencio, hay cóndores volando sobre nosotros',en:'Please keep quiet, there are condors flying above us',fr:'Gardez le silence, des condors volent au-dessus',de:'Bitte ruhig, Kondore fliegen über uns',pt:'Mantenham silêncio, há condores voando sobre nós',it:'Silenzio, ci sono condor sopra di noi',ja:'静かにしてください、コンドルが上空を飛んでいます'},
+  {es:'Estamos llegando al volcán, tengan cuidado al bajar del vehículo',en:'We are approaching the volcano, be careful getting out',fr:'Nous approchons du volcan, faites attention en descendant',de:'Wir nähern uns dem Vulkan, vorsichtig beim Aussteigen',pt:'Chegando ao vulcão, cuidado ao sair do veículo',it:'Arriviamo al vulcano, attenzione quando scendete',ja:'火山に近づいています。車からの降車にご注意ください'},
+  {es:'Los flamencos son de tres especies distintas del Altiplano',en:'The flamingos belong to three different altiplano species',fr:'Les flamants appartiennent à trois espèces différentes',de:'Die Flamingos gehören drei verschiedenen Arten an',pt:'Os flamingos pertencem a três espécies diferentes',it:'I fenicotteri appartengono a tre specie diverse',ja:'フラミンゴは3つの異なる高原種です'},
+  {es:'A nuestra derecha la laguna, presten atención a los flamencos',en:'On our right the lagoon, pay attention to the flamingos',fr:'Sur notre droite la lagune, attention aux flamants',de:'Rechts der See, achten Sie auf die Flamingos',pt:'À direita a lagoa, atenção aos flamingos',it:'Destra la laguna, fate attenzione ai fenicotteri',ja:'右手に湖が見えます。フラミンゴに注目してください'},
+];
+const ROUTES=[
+  {id:'r1',dist:'155 km',dur:'1 día',name:{es:'Lago Chungará',en:'Lake Chungará',fr:'Lac Chungará',de:'See Chungará',pt:'Lago Chungará',it:'Lago Chungará',ja:'チュンガラ湖'},checkpoints:[
+    {id:'r1c1',alt:'3.500 m',tags:['culture'],lat:-18.1948,lng:-69.5614,name:{es:'Putre — Salida',en:'Putre — Departure',fr:'Putre — Départ',de:'Putre — Abfahrt',pt:'Putre — Partida',it:'Putre — Partenza',ja:'プトレ出発'},
+     n:{es:'Partimos desde Putre, pueblo colonial aymara a 3.500 metros. El aire es más delgado — respiren pausadamente y manténganse hidratados. Putre conserva tradiciones aymaras de más de 2.000 años. El paisaje cambiará dramáticamente a medida que ascendamos hacia el Altiplano.',en:'We depart from Putre, an Aymara colonial village at 3,500 meters. The air is thinner — breathe slowly and stay hydrated. Putre preserves Aymara traditions over 2,000 years old. The landscape will change dramatically as we ascend to the Altiplano.',fr:'Nous partons de Putre, village aymara à 3 500 m. L\'air est plus mince — respirez lentement et restez hydraté. Putre conserve des traditions aymara de plus de 2 000 ans.',de:'Abfahrt in Putre auf 3.500 m. Die Luft ist dünner — langsam atmen und ausreichend trinken. Putre bewahrt über 2.000 Jahre alte Aymara-Traditionen.',pt:'Partimos de Putre a 3.500 m. O ar é mais rarefeito — respire devagar e se hidrate. Putre preserva tradições aymara de mais de 2.000 anos.',it:'Partiamo da Putre a 3.500 m. Aria più rarefatta — respirate lentamente. Putre conserva tradizioni aymara di oltre 2.000 anni.',ja:'標高3,500mのプトレ出発。空気は薄い。ゆっくり呼吸し水分補給を。2,000年以上のアイマラの伝統を持つ村です。'}},
+    {id:'r1c2',alt:'4.392 m',tags:['culture','geo'],lat:-18.2000,lng:-69.2500,name:{es:'Parinacota',en:'Parinacota',fr:'Parinacota',de:'Parinacota',pt:'Parinacota',it:'Parinacota',ja:'パリナコタ'},
+     n:{es:'Parinacota a 4.392 metros, rodeado por los volcanes gemelos Parinacota y Pomerape sobre 6.300 metros. La iglesia colonial del siglo XVII conserva frescos únicos de artistas indígenas. Frecuentemente vemos vicuñas pastando alrededor del pueblo.',en:'Parinacota at 4,392 meters, surrounded by twin volcanoes over 6,300 meters. The 17th-century church preserves unique frescoes by indigenous artists. We frequently see vicuñas grazing around the village.',fr:'Parinacota à 4 392 m, volcans jumeaux à plus de 6 300 m. Église du XVIIe avec fresques indigènes uniques. Vigognes fréquentes.',de:'Parinacota auf 4.392 m, Zwillingsvulkane über 6.300 m. Kirche aus dem 17. Jh. mit einzigartigen Fresken indigener Künstler.',pt:'Parinacota a 4.392 m, vulcões gêmeos acima de 6.300 m. Igreja do séc. XVII com afrescos únicos de artistas indígenas.',it:'Parinacota a 4.392 m, vulcani gemelli oltre 6.300 m. Chiesa del XVII sec. con affreschi unici di artisti indigeni.',ja:'標高4,392mのパリナコタ。6,300m超の双子火山に囲まれる。17世紀の教会に先住民のフレスコ画が残ります。'}},
+    {id:'r1c3',alt:'4.517 m',tags:['fauna','geo'],lat:-18.2400,lng:-69.1500,name:{es:'Lago Chungará',en:'Lake Chungará',fr:'Lac Chungará',de:'See Chungará',pt:'Lago Chungará',it:'Lago Chungará',ja:'チュンガラ湖'},
+     n:{es:'El Lago Chungará a 4.517 metros — uno de los lagos de agua dulce más altos del mundo. Refleja los volcanes con claridad sobrenatural. Hogar de miles de flamencos andinos, taguas gigantes y patos de la puna. Zona protegida del Parque Nacional Lauca — no bajen sin indicación.',en:'Lake Chungará at 4,517 meters — one of the highest freshwater lakes in the world. It reflects the volcanoes with supernatural clarity. Home to thousands of Andean flamingos, giant coots, and puna ducks. Protected zone of Lauca National Park.',fr:'Le lac Chungará à 4 517 m — un des plus hauts lacs d\'eau douce au monde. Réflexion surnaturelle des volcans. Milliers de flamants des Andes.',de:'Chungará-See auf 4.517 m — einer der höchsten Süßwasserseen. Übernatürliche Spiegelung der Vulkane. Tausende Andenflamingos.',pt:'Lago Chungará a 4.517 m — um dos mais altos do mundo. Reflexo sobrenatural dos vulcões. Milhares de flamingos andinos.',it:'Lago Chungará a 4.517 m — uno dei più alti al mondo. Riflesso soprannaturale dei vulcani. Migliaia di fenicotteri andini.',ja:'標高4,517mのチュンガラ湖。世界最高標高の淡水湖のひとつ。超自然的な透明さで火山を映す。数千羽のアンデスフラミンゴが生息。'}},
+  ]},
+  {id:'r2',dist:'180 km',dur:'1 día',name:{es:'Salar de Surire',en:'Surire Salt Flat',fr:'Salar de Surire',de:'Salar de Surire',pt:'Salar de Surire',it:'Salar de Surire',ja:'スリレ塩湖'},checkpoints:[
+    {id:'r2c1',alt:'3.250 m',tags:['culture','flora'],lat:-18.4900,lng:-69.5500,name:{es:'Belén',en:'Belén',fr:'Belén',de:'Belén',pt:'Belén',it:'Belén',ja:'ベレン'},
+     n:{es:'Belén, uno de los pueblos prehispánicos mejor conservados. Construcciones incas de piedra y adobe aún en pie. El valle está cubierto de queñoa — el árbol que crece a mayor altitud en el mundo. Terrazas agrícolas precolombinas visibles en las laderas.',en:'Belén, one of the best-preserved pre-Hispanic villages. Inca stone constructions still standing. The valley is covered with queñoa — the tree growing at the highest altitude in the world. Pre-Columbian terraces visible on hillsides.',fr:'Belén, village préhispanique préservé. Constructions incas encore debout. Vallée couverte de queñoa, l\'arbre à la plus haute altitude au monde.',de:'Belén, gut erhaltenes präkolumbianisches Dorf. Inkabauten stehen noch. Tal mit Queñoa, dem Baum auf der höchsten Höhe.',pt:'Belén, aldeia pré-hispânica preservada. Construções incas de pé. Vale coberto de queñoa, a árvore na maior altitude.',it:'Belén, villaggio preispanico preservato. Costruzioni inca ancora in piedi. Valle coperta di queñoa, l\'albero alla massima altitudine.',ja:'よく保存されたベレン村。インカ時代の建物が残る。世界最高標高で育つケニョアの木が谷を覆う。'}},
+    {id:'r2c2',alt:'4.200 m',tags:['geo','safety'],lat:-18.7000,lng:-69.0200,name:{es:'Géiseres de Polloquere',en:'Polloquere Geysers',fr:'Géisers Polloquere',de:'Geysire Polloquere',pt:'Gêiseres Polloquere',it:'Geyser Polloquere',ja:'ポロケレ間欠泉'},
+     n:{es:'Los géiseres emergen a más de 85°C. Mantener 5 metros de distancia de las columnas de vapor — el suelo puede ser inestable. El olor a azufre es completamente normal. Las fumarolas son especialmente impresionantes en la mañana fría.',en:'Geysers emerge at over 85°C. Keep 5 meters from steam columns — ground can be unstable. The sulfur smell is completely normal. The fumaroles are especially impressive in the cold morning air.',fr:'Geysers à plus de 85°C. Garder 5 m des colonnes de vapeur. Sol instable. Odeur de soufre normale.',de:'Geysire über 85°C. 5 m Abstand von Dampfsäulen. Boden instabil. Schwefelgeruch völlig normal.',pt:'Gêiseres acima de 85°C. 5 m de distância das colunas. Solo instável. Cheiro de enxofre é normal.',it:'Geyser oltre 85°C. 5 m di distanza dalle colonne. Suolo instabile. Odore di zolfo normalissimo.',ja:'85°C超の間欠泉。蒸気柱から5m距離を保ってください。地面は不安定。硫黄の臭いは正常です。'}},
+    {id:'r2c3',alt:'4.245 m',tags:['fauna','geo'],lat:-18.8000,lng:-68.9800,name:{es:'Salar de Surire',en:'Surire Salt Flat',fr:'Salar de Surire',de:'Salar de Surire',pt:'Salar de Surire',it:'Salar de Surire',ja:'スリレ塩湖'},
+     n:{es:'El Salar de Surire — 11.000 hectáreas, Monumento Natural UNESCO. Único lugar en el mundo donde coexisten las tres especies de flamencos de Chile: flamenco chileno, andino y de James. El blanco de la sal contrasta dramáticamente con el azul del cielo altiplánico.',en:'Surire Salt Flat — 11,000 hectares, UNESCO Natural Monument. The only place in the world where all three Chilean flamingo species coexist: Chilean, Andean, and James flamingo. The brilliant white salt contrasts dramatically with the deep blue altiplano sky.',fr:'Salar de Surire — 11 000 ha, Monument UNESCO. Seul lieu au monde avec les trois espèces de flamants chiliens simultanément.',de:'Salar de Surire — 11.000 ha, UNESCO-Naturdenkmal. Einziger Ort der Welt mit allen drei chilenischen Flamingoarten gleichzeitig.',pt:'Salar de Surire — 11.000 ha, Monumento Natural UNESCO. Único lugar com as três espécies de flamingos chilenos simultaneamente.',it:'Salar de Surire — 11.000 ha, Monumento Naturale UNESCO. Unico posto al mondo con le tre specie di fenicotteri cileni.',ja:'スリレ塩湖 — 11,000ha、UNESCO自然記念物。チリの3種のフラミンゴが共存する世界唯一の場所。'}},
+  ]},
+  {id:'r3',dist:'140 km',dur:'medio día',name:{es:'Reserva Las Vicuñas',en:'Las Vicuñas Reserve',fr:'Réserve Las Vicuñas',de:'Reservat Las Vicuñas',pt:'Reserva Las Vicuñas',it:'Riserva Las Vicuñas',ja:'ビクーニャ保護区'},checkpoints:[
+    {id:'r3c1',alt:'3.600 m',tags:['culture','safety'],lat:-18.2700,lng:-69.4000,name:{es:'Portada Parque Lauca',en:'Lauca Park Gate',fr:'Entrée Parc Lauca',de:'Lauca Eingang',pt:'Portão Lauca',it:'Ingresso Lauca',ja:'ラウカ入口'},
+     n:{es:'Parque Nacional Lauca, Reserva de Biosfera UNESCO desde 1981 — más de 135.000 hectáreas. Respeto absoluto obligatorio: no alimentar animales, no acercarse bruscamente, no hacer ruidos fuertes. Velocidad reducida en toda el área protegida.',en:'Lauca National Park, UNESCO Biosphere Reserve since 1981 — over 135,000 hectares. Absolute respect is mandatory: do not feed animals, no abrupt approaches, no loud noises. Reduced speed throughout the protected area.',fr:'Parc Lauca, réserve UNESCO 1981 — 135 000 ha. Respect absolu: ne pas nourrir les animaux, pas de bruit fort.',de:'Lauca-Park, UNESCO-Biosphäre 1981 — 135.000 ha. Absoluter Respekt: nicht füttern, kein Lärm.',pt:'Parque Lauca, reserva UNESCO 1981 — 135.000 ha. Respeito absoluto: não alimentar animais, sem barulho.',it:'Parco Lauca, riserva UNESCO 1981 — 135.000 ha. Rispetto assoluto: non nutrire animali, niente rumore.',ja:'ラウカ国立公園、1981年UNESCO生物圏保護区。135,000ヘクタール以上。動物に餌を与えないでください。大きな音を立てないでください。'}},
+    {id:'r3c2',alt:'4.100 m',tags:['fauna'],lat:-18.3500,lng:-69.2500,name:{es:'Majada de Vicuñas',en:'Vicuña Herd Point',fr:'Troupeau Vigognes',de:'Vikunja-Herde',pt:'Manada Vicunhas',it:'Branco Vigogne',ja:'ビクーニャの群れ'},
+     n:{es:'Una de las zonas con mayor densidad de vicuñas del planeta. Animal oficial de Chile, protegido desde 1969. Su fibra es más fina y valiosa que el cashmere. Se mueven en grupos familiares liderados por un macho dominante. Si nos miran fijamente evalúan si somos amenaza — mantengan silencio y disfrútenlos.',en:'One of the highest vicuña density zones on the planet. Official animal of Chile, protected since 1969. Their fiber is finer and more valuable than cashmere. They move in family groups led by a dominant male. If they stare at us they are evaluating if we are a threat — stay quiet and enjoy.',fr:'Une des zones de plus haute densité de vigognes. Animal officiel du Chili, protégé depuis 1969. Fibre plus fine et précieuse que le cachemire. Groupes familiaux. Restez silencieux.',de:'Höchste Vikunja-Dichte. Offizielles Tier Chiles seit 1969. Faser feiner als Kaschmir. Familiengruppen. Bitte ruhig bleiben.',pt:'Alta densidade de vicunhas. Animal oficial do Chile desde 1969. Fibra mais fina que caxemira. Grupos familiares. Mantenham silêncio.',it:'Alta densità di vigogne. Animale ufficiale dal 1969. Fibra più fine del cashmere. Gruppi familiari. Mantenete il silenzio.',ja:'地球最高密度のビクーニャ生息地。1969年から保護。カシミアより細い繊維。支配オスが率いる家族グループ。静かにしてください。'}},
+  ]},
+];
+
+let lang='es',route=null,cp=null,mode='auto',online=true,micActive=false,micTimer=null,demoIdx=0,gpsInterval=null,gpsSimIdx=0,doneCPs=new Set(),allVoices=[],bestVoices={},ttsLang='es';
+
+function vQ(v){if(!v)return 0;const n=v.name.toLowerCase();if(PREM.some(k=>n.includes(k)))return 2;if(GOOD.some(k=>n.includes(k)))return 1;return 0;}
+function pickBest(lk){const pfx=LANG_PFX[lk];const m=allVoices.filter(v=>{const vl=(v.lang||'').toLowerCase();return vl===pfx||vl.startsWith(pfx+'-');});if(!m.length)return null;return m.sort((a,b)=>vQ(b)-vQ(a)||b.name.length-a.name.length)[0];}
+function loadVoices(){return new Promise(res=>{const go=()=>{allVoices=window.speechSynthesis.getVoices();if(allVoices.length>0)res();};go();if(!allVoices.length){window.speechSynthesis.onvoiceschanged=()=>{go();res();};setTimeout(res,3000);}});}
+function speak(txt,v,lc,rate){window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(txt);if(v){u.voice=v;u.lang=v.lang;}else u.lang=lc||'es-ES';u.rate=rate||0.82;u.pitch=1.02;u.volume=1.0;window.speechSynthesis.speak(u);return u;}
+function stopAll(){window.speechSynthesis.cancel();document.getElementById('play-btn').textContent='▶ Reproducir narración';document.getElementById('play-btn').classList.remove('playing');document.getElementById('tts-play').textContent='▶ Reproducir';document.getElementById('tts-play').classList.remove('playing');}
+function renderLangBar(){const b=document.getElementById('lang-bar');b.innerHTML='';LANGS.forEach(l=>{const btn=document.createElement('button');btn.className='lb'+(l===lang?' on':'');btn.textContent=FLAGS[l]+' '+l.toUpperCase();btn.onclick=()=>setLang(l);b.appendChild(btn);});}
+function setLang(l){lang=l;renderLangBar();document.getElementById('lang-badge').textContent=LNAMES[l];if(cp)renderNarr(cp);renderCPs();}
+function renderRoutes(){const t=document.getElementById('route-tabs');t.innerHTML='';ROUTES.forEach(r=>{const b=document.createElement('button');b.className='rtab'+(route&&route.id===r.id?' on':'');b.textContent=r.name[lang]||r.name.es;b.onclick=()=>selectRoute(r);t.appendChild(b);});}
+function selectRoute(r){route=r;cp=r.checkpoints[0];doneCPs.clear();renderRoutes();renderCPs();renderNarr(cp);gpsSimIdx=0;if(mode==='auto')restartGPS();}
+function renderCPs(){const sc=document.getElementById('cp-scroll');sc.innerHTML='';if(!route)return;route.checkpoints.forEach((c,i)=>{const isOn=cp&&cp.id===c.id,isDone=doneCPs.has(c.id)&&!isOn;const card=document.createElement('div');card.className='cp-card'+(isOn?' on':'')+(isDone?' done':'');const TL={fauna:'Fauna',flora:'Flora',geo:'Geo',safety:'⚠',culture:'Cultura'};const tH=(c.tags||[]).map(t=>'<span class="ctag t-'+t+'">'+(TL[t]||t)+'</span>').join('');card.innerHTML='<div class="cp-num-b">'+(i+1)+'</div><div class="cp-cname">'+(c.name[lang]||c.name.es)+'</div><div class="cp-calt">'+c.alt+'</div><div class="cp-tags">'+tH+'</div>';card.onclick=()=>selectCP(c);sc.appendChild(card);});}
+function selectCP(c){if(cp)doneCPs.add(cp.id);cp=c;renderCPs();renderNarr(c);}
+function renderNarr(c){document.getElementById('narr-title').textContent=c.name[lang]||c.name.es;document.getElementById('narr-text').textContent=c.n[lang]||c.n.es;document.getElementById('hero-title').textContent=c.name[lang]||c.name.es;document.getElementById('hero-alt').textContent=c.alt+(route?' · '+(route.name[lang]||route.name.es):'');const tg=document.getElementById('narr-tags');tg.innerHTML='';const NL={fauna:'Fauna',flora:'Flora',geo:'Geología',safety:'Seguridad',culture:'Cultura'};(c.tags||[]).forEach(t=>{const s=document.createElement('span');s.className='ntag nt-'+t;s.textContent=NL[t]||t;tg.appendChild(s);});}
+function playNarr(){if(!cp)return;const txt=cp.n[lang]||cp.n.es;const v=bestVoices[lang];const btn=document.getElementById('play-btn');btn.textContent='⏹ Reproduciendo...';btn.classList.add('playing');const u=speak(txt,v,TTS_LANG[lang]);u.onend=u.onerror=()=>{btn.textContent='▶ Reproducir narración';btn.classList.remove('playing');};setStatus('Reproduciendo · '+(v?v.name:'voz del sistema'));}
+function startMic(){if(micActive)return;const tr=document.getElementById('mic-tr');if(!online){tr.textContent='⚠ Sin conexión — traducción no disponible';return;}micActive=true;document.getElementById('mic-btn').classList.add('active');tr.textContent='🎤 Escuchando... (3s)';tr.className='';let t=3;micTimer=setInterval(()=>{t--;if(t>0){tr.textContent='🎤 Grabando... ('+t+'s)';}else{clearInterval(micTimer);micActive=false;document.getElementById('mic-btn').classList.remove('active');const demo=DRIVER_DEMOS[demoIdx%DRIVER_DEMOS.length];demoIdx++;tr.textContent='"'+demo.es+'"';tr.className='has';setTimeout(()=>{const tx=demo[lang]||demo.es;document.getElementById('narr-text').textContent=tx;tr.textContent='✓ '+LNAMES[lang]+': "'+tx.slice(0,55)+'..."';speak(tx,bestVoices[lang],TTS_LANG[lang]);setStatus('Conductor → '+LNAMES[lang]);},900);}},1000);}
+function renderTTSLangRow(){const r=document.getElementById('tts-lang-row');r.innerHTML='';LANGS.forEach(l=>{const b=document.createElement('button');b.className='tlb'+(l===ttsLang?' on':'');b.textContent=FLAGS[l]+' '+l.toUpperCase();b.onclick=()=>{ttsLang=l;renderTTSLangRow();document.getElementById('tts-area').value=DEMOS[l]||DEMOS.es;};r.appendChild(b);});}
+function playTTS(){const txt=document.getElementById('tts-area').value.trim();if(!txt){setStatus('⚠ Escribe un texto primero.');return;}const rate=parseInt(document.getElementById('speed-sl').value)/100;const v=bestVoices[ttsLang];const btn=document.getElementById('tts-play');btn.textContent='⏹ Reproduciendo...';btn.classList.add('playing');const u=speak(txt,v,TTS_LANG[ttsLang],rate);u.onend=u.onerror=()=>{btn.textContent='▶ Reproducir';btn.classList.remove('playing');};setStatus('TTS '+LNAMES[ttsLang]+' · '+(v?v.name:'voz del sistema'));}
+function toggleConn(){online=!online;const c='dot '+(online?'dot-on':'dot-off');document.getElementById('cdot').className=c;document.getElementById('ctxt').textContent=online?'Online':'Offline';document.getElementById('tdot').className=c;document.getElementById('ttxt').textContent=online?'Traducción ON':'Sin traducción';}
+function setMode(m){mode=m;document.getElementById('btn-auto').className='tgl'+(m==='auto'?' on':'');document.getElementById('btn-manual').className='tgl'+(m==='manual'?' on':'');if(m==='auto')startGPS();else stopGPS();}
+function showPanel(p){document.querySelectorAll('.btab').forEach((b,i)=>b.classList.toggle('on',['mic','tts'][i]===p));document.getElementById('mic-panel').style.display=p==='mic'?'block':'none';document.getElementById('tts-panel').className=p==='tts'?'on':'';}
+function restartGPS(){stopGPS();startGPS();}
+function startGPS(){if(!route)return;gpsInterval=setInterval(()=>{if(!route)return;const cps=route.checkpoints;const next=cps[gpsSimIdx%cps.length];const dist=(Math.random()*1.2+0.05).toFixed(2);document.getElementById('gps-coords').textContent=next.lat.toFixed(4)+', '+next.lng.toFixed(4);document.getElementById('gps-next').textContent='Próximo: '+(next.name[lang]||next.name.es);document.getElementById('gps-dist').textContent=dist+' km';if(parseFloat(dist)<0.18){showNotif(next.name[lang]||next.name.es);selectCP(next);gpsSimIdx++;}},3500);}
+function stopGPS(){if(gpsInterval){clearInterval(gpsInterval);gpsInterval=null;}}
+function showNotif(msg){const n=document.getElementById('notif');n.textContent='📍 '+msg;n.style.display='block';setTimeout(()=>n.style.display='none',3500);}
+function setStatus(msg){document.getElementById('status').textContent=msg;}
+async function init(){renderLangBar();renderTTSLangRow();selectRoute(ROUTES[0]);if('speechSynthesis' in window){await loadVoices();LANGS.forEach(l=>{bestVoices[l]=pickBest(l);});const highN=LANGS.filter(l=>vQ(bestVoices[l])===2).length;const goodN=LANGS.filter(l=>vQ(bestVoices[l])>=1).length;setStatus(allVoices.length===0?'⚠ Sin voces TTS. Abre en Chrome (Android) o Safari (iOS).':'✓ '+goodN+'/7 idiomas con buena voz · '+highN+' premium · '+allVoices.length+' voces total');}else setStatus('⚠ Sin soporte TTS. Usa Chrome o Safari.');}
+init();
+</script>
+</body>
+</html>
